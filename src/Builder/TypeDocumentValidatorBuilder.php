@@ -181,8 +181,6 @@ final class TypeDocumentValidatorBuilder implements ValidatorBuilder
         return $validator;
     }
 
-    /**
-     */
     private function buildFromCollectionTypeDocument(TypeDocument $typeDocument): Validator
     {
         if (!$typeDocument instanceof CollectionTypeDocument) {
@@ -200,9 +198,6 @@ final class TypeDocumentValidatorBuilder implements ValidatorBuilder
         return new ChainValidator($chained);
     }
 
-    /**
-     * @psalm-suppress ImpureMethodCall
-     */
     private function buildFromCompositeTypeDocument(TypeDocument $typeDocument): Validator
     {
         if (!$typeDocument instanceof CompositeTypeDocument) {
@@ -256,9 +251,6 @@ final class TypeDocumentValidatorBuilder implements ValidatorBuilder
         return new ChainValidator($validators);
     }
 
-    /**
-     * @psalm-pure
-     */
     private function buildFromStringTypeDocument(StringTypeDocument $typeDocument): Validator
     {
         $validators = [TypeValidator::string()];
@@ -276,9 +268,6 @@ final class TypeDocumentValidatorBuilder implements ValidatorBuilder
         return new ChainValidator($validators);
     }
 
-    /**
-     * @psalm-pure
-     */
     private function buildFromNumberTypeDocument(NumberTypeDocument $typeDocument): Validator
     {
         if (is_int($typeDocument->multipleOf)) {
