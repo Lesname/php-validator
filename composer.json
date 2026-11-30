@@ -2,12 +2,12 @@
   "name": "lesname/validator",
   "license": "MIT",
   "require": {
-    "php": "^8.5.0",
+    "php": "^8.6.0",
 
     "ext-json": "*",
     "ext-bcmath": "*",
 
-    "lesname/documentor": "^0.7.3"
+    "lesname/documentor": "^0.8.0"
   },
   "require-dev": {
     "ext-intl": "*",
