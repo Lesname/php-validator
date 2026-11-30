@@ -15,9 +15,6 @@ final class MultipleOfValidator implements Validator
 {
     private readonly int $precision;
 
-    /**
-     * @psalm-pure
-     */
     public function __construct(
         private readonly float|int $multipleOf,
         private readonly float|int $offset = 0,
@@ -78,7 +75,17 @@ final class MultipleOfValidator implements Validator
      */
     private function floatToString(float $float): string
     {
+        if (is_infinite($float)) {
+            throw new RuntimeException();
+        }
+
+        if (is_nan($float)) {
+            throw new RuntimeException();
+        }
+
         $string = (string)$float;
+        // @phpstan-ignore function.alreadyNarrowedType
+        assert(is_numeric($string));
 
         if (!str_contains($string, 'E')) {
             return $string;
