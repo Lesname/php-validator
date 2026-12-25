@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValidator\ValidateResult\Composite;
 
 use Override;
+use NoDiscard;
 use LesValidator\ValidateResult\ValidateResult;
 
 /**
@@ -28,6 +29,7 @@ final class PropertiesValidateResult implements ValidateResult
     }
 
     #[Override]
+    #[NoDiscard]
     public function isValid(): bool
     {
         return $this->valid;
@@ -37,6 +39,7 @@ final class PropertiesValidateResult implements ValidateResult
      * @return array<mixed>
      */
     #[Override]
+    #[NoDiscard]
     public function jsonSerialize(): array
     {
         return ['properties' => $this->properties];

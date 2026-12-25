@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValidator\Collection;
 
 use Override;
+use NoDiscard;
 use LesValidator\ValidateResult\ErrorValidateResult;
 use LesValidator\ValidateResult\ValidateResult;
 use LesValidator\ValidateResult\ValidValidateResult;
@@ -23,6 +24,7 @@ final class SizeValidator implements Validator
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function validate(mixed $input): ValidateResult
     {
         assert(is_array($input));

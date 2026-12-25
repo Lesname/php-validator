@@ -6,6 +6,7 @@ namespace LesValidator\ValidateResult;
 
 use stdClass;
 use Override;
+use NoDiscard;
 
 /**
  * @psalm-immutable
@@ -26,6 +27,7 @@ final class ErrorValidateResult implements ValidateResult
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function isValid(): bool
     {
         return false;
@@ -35,6 +37,7 @@ final class ErrorValidateResult implements ValidateResult
      * @return array<mixed>
      */
     #[Override]
+    #[NoDiscard]
     public function jsonSerialize(): array
     {
         return [

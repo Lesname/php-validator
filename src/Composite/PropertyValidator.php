@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValidator\Composite;
 
 use Override;
+use NoDiscard;
 use LesValidator\Validator;
 use LesValidator\ValidateResult\ValidateResult;
 use LesDocumentor\Type\Document\Composite\Key\Key;
@@ -21,6 +22,7 @@ final class PropertyValidator implements Validator
     ) {}
 
     #[Override]
+    #[NoDiscard]
     public function validate(mixed $input): ValidateResult
     {
         assert(is_array($input));

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValidator;
 
 use Override;
+use NoDiscard;
 use LesValidator\ValidateResult\ValidateResult;
 use LesValidator\ValidateResult\AnyValidateResult;
 
@@ -26,6 +27,7 @@ final class AnyValidator implements Validator
     }
 
     #[Override]
+    #[NoDiscard]
     public function validate(mixed $input): ValidateResult
     {
         $results = [];
