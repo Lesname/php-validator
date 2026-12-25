@@ -6,6 +6,7 @@ namespace LesValidator\Builder;
 
 use Closure;
 use Override;
+use NoDiscard;
 use ReflectionClass;
 use RuntimeException;
 use LesValidator\Validator;
@@ -57,6 +58,7 @@ final class TypeDocumentValidatorBuilder implements ValidatorBuilder
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     public function withTypeDocument(TypeDocument $typeDocument): self
     {
         return new self($typeDocument);
@@ -66,6 +68,7 @@ final class TypeDocumentValidatorBuilder implements ValidatorBuilder
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     public function build(): Validator
     {
         if ($this->typeDocument === null) {
@@ -114,6 +117,7 @@ final class TypeDocumentValidatorBuilder implements ValidatorBuilder
      *
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     private function getAdditionalValidators(TypeDocument $typeDocument): array
     {
         $reference = $typeDocument->getReference();
@@ -137,6 +141,7 @@ final class TypeDocumentValidatorBuilder implements ValidatorBuilder
      *
      * @psalm-impure
      */
+    #[NoDiscard]
     private function buildForRecursiveTypeDocument(TypeDocument $typeDocument, Closure $builder): Validator
     {
         if ($typeDocument->getReference() === null) {
@@ -181,6 +186,7 @@ final class TypeDocumentValidatorBuilder implements ValidatorBuilder
         return $validator;
     }
 
+    #[NoDiscard]
     private function buildFromCollectionTypeDocument(TypeDocument $typeDocument): Validator
     {
         if (!$typeDocument instanceof CollectionTypeDocument) {
@@ -198,6 +204,7 @@ final class TypeDocumentValidatorBuilder implements ValidatorBuilder
         return new ChainValidator($chained);
     }
 
+    #[NoDiscard]
     private function buildFromCompositeTypeDocument(TypeDocument $typeDocument): Validator
     {
         if (!$typeDocument instanceof CompositeTypeDocument) {
@@ -251,6 +258,7 @@ final class TypeDocumentValidatorBuilder implements ValidatorBuilder
         return new ChainValidator($validators);
     }
 
+    #[NoDiscard]
     private function buildFromStringTypeDocument(StringTypeDocument $typeDocument): Validator
     {
         $validators = [TypeValidator::string()];
@@ -268,6 +276,7 @@ final class TypeDocumentValidatorBuilder implements ValidatorBuilder
         return new ChainValidator($validators);
     }
 
+    #[NoDiscard]
     private function buildFromNumberTypeDocument(NumberTypeDocument $typeDocument): Validator
     {
         if (is_int($typeDocument->multipleOf)) {
@@ -290,6 +299,7 @@ final class TypeDocumentValidatorBuilder implements ValidatorBuilder
         return new ChainValidator($validators);
     }
 
+    #[NoDiscard]
     private function buildFromUnionTypeDocument(UnionTypeDocument $typeDocument): Validator
     {
         $subValidators = [];

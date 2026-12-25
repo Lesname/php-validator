@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValidator\String;
 
 use Override;
+use NoDiscard;
 use LesValidator\ValidateResult\ErrorValidateResult;
 use LesValidator\ValidateResult\ValidateResult;
 use LesValidator\ValidateResult\ValidValidateResult;
@@ -35,6 +36,7 @@ final class OptionsValidator implements Validator
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function validate(mixed $input): ValidateResult
     {
         if (in_array($input, $this->options, true)) {

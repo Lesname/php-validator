@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValidator\Number;
 
 use Override;
+use NoDiscard;
 use LesValidator\ValidateResult\ErrorValidateResult;
 use LesValidator\ValidateResult\ValidateResult;
 use LesValidator\ValidateResult\ValidValidateResult;
@@ -24,6 +25,7 @@ final class BetweenValidator implements Validator
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function validate(mixed $input): ValidateResult
     {
         assert(is_float($input) || is_int($input));

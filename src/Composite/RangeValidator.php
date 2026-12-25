@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValidator\Composite;
 
 use Override;
+use NoDiscard;
 use LesValidator\Validator;
 use LesValidator\ValidateResult\ValidateResult;
 use LesValidator\ValidateResult\ValidValidateResult;
@@ -25,6 +26,7 @@ final class RangeValidator implements Validator
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function validate(mixed $input): ValidateResult
     {
         assert(is_array($input));

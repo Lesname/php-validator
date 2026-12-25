@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValidator\Composite;
 
 use Override;
+use NoDiscard;
 use LesDocumentor\Type\Document\Composite\Key\Key;
 use LesValidator\ValidateResult\ErrorValidateResult;
 use LesValidator\ValidateResult\ValidateResult;
@@ -26,6 +27,7 @@ final class PropertyKeysValidator implements Validator
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function validate(mixed $input): ValidateResult
     {
         assert(is_array($input));
@@ -53,6 +55,7 @@ final class PropertyKeysValidator implements Validator
     /**
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     private function isKeyAllowed(mixed $key): bool
     {
         if (!is_string($key)) {

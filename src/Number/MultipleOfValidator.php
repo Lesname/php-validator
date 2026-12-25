@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValidator\Number;
 
 use Override;
+use NoDiscard;
 use RuntimeException;
 use LesValidator\Validator;
 use LesValidator\ValidateResult\ValidateResult;
@@ -31,6 +32,7 @@ final class MultipleOfValidator implements Validator
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function validate(mixed $input): ValidateResult
     {
         assert(is_float($input) || is_int($input));
@@ -48,6 +50,7 @@ final class MultipleOfValidator implements Validator
     /**
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     private function isMultipleOf(float|int $value): bool
     {
         if (is_int($value) && is_int($this->offset) && is_int($this->multipleOf)) {
@@ -73,6 +76,7 @@ final class MultipleOfValidator implements Validator
      *
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     private function floatToString(float $float): string
     {
         if (is_infinite($float)) {

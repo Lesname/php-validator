@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValidator\Recursive;
 
 use Override;
+use NoDiscard;
 use LesValidator\Validator;
 use LesValidator\ValidateResult\ValidateResult;
 use LesValidator\ValidateResult\ErrorValidateResult;
@@ -23,6 +24,7 @@ final class MaxDepthValidator implements Validator
     }
 
     #[Override]
+    #[NoDiscard]
     public function validate(mixed $input): ValidateResult
     {
         if ($this->depth > $this->maxDepth) {

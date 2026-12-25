@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValidator;
 
 use Override;
+use NoDiscard;
 use LesValidator\ValidateResult\ErrorValidateResult;
 use LesValidator\ValidateResult\ValidateResult;
 use LesValidator\ValidateResult\ValidValidateResult;
@@ -28,6 +29,7 @@ final class TypeValidator implements Validator
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function boolean(): self
     {
         return new self(self::BOOLEAN);
@@ -36,6 +38,7 @@ final class TypeValidator implements Validator
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function collection(): self
     {
         return new self(self::COLLECTION);
@@ -44,6 +47,7 @@ final class TypeValidator implements Validator
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function composite(): self
     {
         return new self(self::COMPOSITE);
@@ -52,6 +56,7 @@ final class TypeValidator implements Validator
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function integer(): self
     {
         return new self(self::INTEGER);
@@ -60,6 +65,7 @@ final class TypeValidator implements Validator
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function number(): self
     {
         return new self(self::NUMBER);
@@ -68,6 +74,7 @@ final class TypeValidator implements Validator
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function string(): self
     {
         return new self(self::STRING);
@@ -77,6 +84,7 @@ final class TypeValidator implements Validator
      * @psalm-mutation-free
      */
     #[Override]
+    #[NoDiscard]
     public function validate(mixed $input): ValidateResult
     {
         $valid = match ($this->type) {
@@ -103,6 +111,7 @@ final class TypeValidator implements Validator
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     private function isCollection(mixed $input): bool
     {
         return is_array($input) && array_is_list($input);
@@ -111,6 +120,7 @@ final class TypeValidator implements Validator
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     private function isComposite(mixed $input): bool
     {
         return is_array($input) && (count($input) === 0 || !array_is_list($input));

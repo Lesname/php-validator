@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace LesValidator\Config;
 
+use NoDiscard;
+
 /**
  * @psalm-immutable
  */
@@ -14,6 +16,7 @@ final class ConfigProvider
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     public function __invoke(): array
     {
         return [

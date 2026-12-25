@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValidator\ValidateResult\Collection;
 
 use Override;
+use NoDiscard;
 use LesValidator\ValidateResult\ValidateResult;
 
 /**
@@ -16,6 +17,7 @@ final class SelfValidateResult implements ValidateResult
     {}
 
     #[Override]
+    #[NoDiscard]
     public function isValid(): bool
     {
         return $this->self->isValid();
@@ -25,6 +27,7 @@ final class SelfValidateResult implements ValidateResult
      * @return array<mixed>
      */
     #[Override]
+    #[NoDiscard]
     public function jsonSerialize(): array
     {
         return ['self' => $this->self];

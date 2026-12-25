@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValidator\Collection;
 
 use Override;
+use NoDiscard;
 use LesValidator\ValidateResult\Collection\ItemsValidateResult;
 use LesValidator\ValidateResult\ValidateResult;
 use LesValidator\Validator;
@@ -18,6 +19,7 @@ final class ItemsValidator implements Validator
     {}
 
     #[Override]
+    #[NoDiscard]
     public function validate(mixed $input): ValidateResult
     {
         assert(is_array($input) && array_is_list($input));

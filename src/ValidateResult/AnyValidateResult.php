@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesValidator\ValidateResult;
 
 use Override;
+use NoDiscard;
 
 /**
  * @psalm-immutable
@@ -27,6 +28,7 @@ final class AnyValidateResult implements ValidateResult
     }
 
     #[Override]
+    #[NoDiscard]
     public function isValid(): bool
     {
         return $this->valid;
@@ -36,6 +38,7 @@ final class AnyValidateResult implements ValidateResult
      * @return array<mixed>
      */
     #[Override]
+    #[NoDiscard]
     public function jsonSerialize(): array
     {
         return ['any' => $this->items];
